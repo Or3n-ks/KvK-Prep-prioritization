@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102638">
+  <title>Win Together: Kingshot Event Priorities</title>
+  <style>
+    :root {
+      --ink: #e8f2ef;
+      --muted: #a6b9b9;
+      --paper: #0b1418;
+      --card: #122228;
+      --navy: #071116;
+      --teal: #41b8ae;
+      --mint: #183a3d;
+      --gold: #e7ae54;
+      --line: #294047;
+      --shadow: 0 18px 50px rgba(16, 38, 56, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--teal); }
+    .wrap { width: min(100% - 32px, 980px); margin: 0 auto; }
+    .hero {
+      color: #fff;
+      background: radial-gradient(circle at 90% 0%, #164c50 0, transparent 35%), var(--navy);
+      padding: 56px 0 44px;
+    }
+    .eyebrow, .kicker {
+      margin: 0 0 12px;
+      color: #8dd5d0;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-size: clamp(2.45rem, 10vw, 5rem);
+      line-height: .98;
+      letter-spacing: -.06em;
+    }
+    .hero-copy { max-width: 680px; color: #d4e4e2; font-size: 1.08rem; }
+    .hero-rule {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero-rule span {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+    }
+    main { padding: 28px 0 64px; }
+    section { margin: 0 0 34px; }
+    h2 { margin-bottom: 10px; font-size: clamp(1.65rem, 5vw, 2.4rem); line-height: 1.05; letter-spacing: -.04em; }
+    h3 { margin-bottom: 6px; font-size: 1.05rem; }
+    .lead { max-width: 720px; color: var(--muted); font-size: 1.03rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .rank-stack { display: grid; gap: 10px; }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+    .rank-row.top { border-color: #3d9e99; background: linear-gradient(100deg, #163b3d, var(--card)); }
+    .rank-number { color: var(--gold); font-size: 1.35rem; font-weight: 900; text-align: center; }
+    .rank-title { margin: 0; font-size: 1rem; }
+    .rank-description { margin: 3px 0 0; color: var(--muted); font-size: .9rem; }
+    .rank-tag { color: var(--teal); font-size: .72rem; font-weight: 850; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--teal);
+      font-weight: 800;
+    }
+    .card p, .note, td { color: var(--muted); }
+    .callout {
+      padding: 22px;
+      border-left: 5px solid var(--gold);
+      border-radius: 0 16px 16px 0;
+      background: #2b2417;
+    }
+    .callout strong { color: #f2c875; }
+    .timeline { display: grid; gap: 10px; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-row:last-child { border-bottom: 0; }
+    .timeline-label { color: var(--teal); font-weight: 800; }
+    .timeline-row p { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    table { width: 100%; min-width: 650px; border-collapse: collapse; }
+    th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { color: #d7ebe5; background: #18363a; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--ink); font-weight: 750; }
+    .rules { display: grid; gap: 10px; padding: 0; list-style: none; }
+    .rules li { display: flex; gap: 11px; align-items: flex-start; padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .check { flex: 0 0 auto; color: var(--teal); font-weight: 900; }
+    .matrix-shell { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .matrix-table { width: 100%; min-width: 840px; border-collapse: separate; border-spacing: 0; }
+    .matrix-table th, .matrix-table td { padding: 13px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+    .matrix-table th { color: #d7ebe5; background: #18363a; font-size: .73rem; letter-spacing: .07em; text-transform: uppercase; }
+    .matrix-table th:first-child, .matrix-table td:first-child { position: sticky; left: 0; z-index: 1; text-align: left; }
+    .matrix-table th:first-child { z-index: 2; background: #18363a; }
+    .matrix-table td:first-child { min-width: 190px; color: var(--ink); background: var(--card); font-weight: 750; }
+    .matrix-table th:last-child, .matrix-table td:last-child { border-right: 0; }
+    .matrix-table tbody tr:last-child td { border-bottom: 0; }
+    .matrix-event-name { display: block; color: #fff; font-size: .82rem; }
+    .matrix-event-type { display: block; margin-top: 2px; color: var(--teal); font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .matrix-status { display: inline-grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; font-size: 1.05rem; font-weight: 900; }
+    .matrix-status.best { color: #b7f0cf; background: #173c32; }
+    .matrix-status.okay { color: #b9dce7; background: #173340; }
+    .matrix-status.no { color: #f3b2ae; background: #402023; }
+    .matrix-status-label { display: block; margin-top: 4px; color: var(--muted); font-size: .61rem; }
+    .matrix-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 15px; color: var(--muted); font-size: .88rem; }
+    .matrix-legend-item { display: inline-flex; gap: 7px; align-items: center; }
+    .matrix-legend .matrix-status { width: 25px; height: 25px; font-size: .9rem; }
+    .matrix-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .matrix-note { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+    .matrix-note h3 { margin-bottom: 6px; font-size: 1rem; }
+    .matrix-note p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 17px 0; font-weight: 800; }
+    details p { margin: 0 0 17px; color: var(--muted); }
+    footer { padding: 24px 0 40px; color: var(--muted); font-size: .88rem; }
+    .small { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 700px) {
+      .hero { padding: 42px 0 34px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { box-shadow: none; }
+      .timeline-row { grid-template-columns: 1fr; gap: 2px; }
+      main { padding-top: 24px; }
+      .matrix-notes { grid-template-columns: 1fr; }
+      .matrix-shell { margin-right: -12px; border-radius: 14px 0 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">A proposal for our server</p>
+      <h1>Losing wasn't fun.<br>Let's change that.</h1>
+      <p class="hero-copy">We have now lost KvK Prep twice, and then lost the Castle Battle. That experience was not fun for anyone. The pattern is clear: our server has not treated KvK Prep as a kingdom priority.</p>
+      <div class="hero-rule" aria-label="Event priority order">
+        <span>1. Kingdom</span><span>2. Alliance</span><span>3. Personal</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <p class="kicker">The core idea</p>
+      <h2>Not every event deserves the same sacrifice.</h2>
+      <p class="lead">This is not about blaming individual players. Kingshot gives us more events than we can win at the same time, and every event asks for the same scarce resources. We need a shared priority so our spending adds up to something meaningful.</p>
+      <div class="callout"><strong>KvK Prep is the server’s championship.</strong> We should collect minimum rewards everywhere, but coordinate our serious stockpile for the one event whose result benefits the entire kingdom.</div>
+    </section>
+
+    <section>
+      <p class="kicker">What’s in it for me?</p>
+      <h2>Your effort comes back to you.</h2>
+      <p class="lead">This is not asking you to sacrifice your account for someone else’s leaderboard. A stronger kingdom result creates a better experience and better opportunities for every active player. The goal is to make your effort work harder for you.</p>
+      <div class="grid">
+        <article class="card"><div class="number">+</div><h3>A better starting position</h3><p>Winning KvK Prep gives our kingdom the better Castle Battle position and the Kingdom Bonus. We stop entering the main fight already behind.</p></article>
+        <article class="card"><div class="number">↑</div><h3>More value from your account</h3><p>Your saved shards, speedups, and materials contribute to a result that benefits the whole server, not just your personal event ranking.</p></article>
+        <article class="card"><div class="number">✓</div><h3>A more enjoyable battle</h3><p>Preparation improves our chances of fighting on our terms. Better coordination means less frustration, less wasted healing, and a more competitive Castle Battle.</p></article>
+        <article class="card"><div class="number">★</div><h3>Your contribution matters</h3><p>You do not need to be a whale to help. Reaching sensible personal targets and spending on the right day adds up when the whole kingdom does it together.</p></article>
+        <article class="card"><div class="number">↗</div><h3>More room to grow</h3><p>Winning together protects the value of future events, rewards, and kingdom opportunities. We can keep developing our accounts without repeatedly fighting from behind.</p></article>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>The personal payoff is simple:</strong> your resources have more impact, your kingdom enters the fight in a stronger position, and Castle Battle becomes something we can look forward to instead of something we expect to lose.</div>
+    </section>
+
+    <section>
+      <p class="kicker">Priority ladder</p>
+      <div class="grid">
+        <article class="card"><div class="number">1</div><h3>Kingdom first</h3><p><strong>KvK Prep</strong> is the shared priority. We should save the highest-value items and spend them on the scoring day where they matter most.</p></article>
+        <article class="card"><div class="number">2</div><h3>Alliance second</h3><p><strong>Alliance Brawl</strong> is our second serious spending priority. <strong>Mobilization</strong> should be completed with low-opportunity-cost activity.</p></article>
+        <article class="card"><div class="number">3</div><h3>Personal third</h3><p><strong>Hall of Governors and Strongest Governor</strong> are worth pushing only when the reward is realistically within reach.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Event prioritization</p>
+      <h2>We should spend from the top down.</h2>
+      <div class="rank-stack" aria-label="Ranked event priorities">
+        <div class="rank-row top"><div class="rank-number">01</div><div><h3 class="rank-title">KvK Prep</h3><p class="rank-description">Kingdom-wide advantage, Kingdom Bonus, and a better Castle Battle position.</p></div><div class="rank-tag">Kingdom</div></div>
+        <div class="rank-row"><div class="rank-number">02</div><div><h3 class="rank-title">Alliance Brawl</h3><p class="rank-description">We should prioritize alliance rewards and shared progression. This is the other event where rare growth resources can be spent, if possible.</p></div><div class="rank-tag">Alliance</div></div>
+        <div class="rank-row"><div class="rank-number">03</div><div><h3 class="rank-title">Alliance Mobilization</h3><p class="rank-description">We should collect the free value with gems, Terrors, beasts, gathering, power-up activity, and top-up missions.</p></div><div class="rank-tag">Alliance</div></div>
+        <div class="rank-row"><div class="rank-number">04</div><div><h3 class="rank-title">Hall of Governors / Strongest Governor</h3><p class="rank-description">We might choose one cycle to push when the featured reward or ranking is realistically achievable.</p></div><div class="rank-tag">Personal</div></div>
+        <div class="rank-row"><div class="rank-number">05</div><div><h3 class="rank-title">Smaller personal events</h3><p class="rank-description">We should take milestone rewards and use resources that support our accounts anyway, without competing at any cost.</p></div><div class="rank-tag">Personal</div></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>Shared spending recommendation:</strong> we should reserve hammers, charms, governor gear, and shards for KvK Prep or Alliance Brawl whenever possible. Mobilization should be supported by gems, Terrors, beasts, gathering, power-up activity, and top-up missions.</div>
+    </section>
+
+    <section>
+      <p class="kicker">When to start saving</p>
+      <h2>Conserve early. Lock it down late.</h2>
+      <div class="timeline">
+        <div class="timeline-row"><div class="timeline-label">After KvK</div><p>We can spend battle recovery resources and participate normally. We should avoid casually burning rare items that score efficiently in KvK.</p></div>
+        <div class="timeline-row"><div class="timeline-label">10–14 days out</div><p>We should begin the hard save and protect mythic shards, roulette gems, taming marks, Truegold, widgets, forgehammers, Mithril, and major speedups.</p></div>
+        <div class="timeline-row"><div class="timeline-label">Prep week</div><p>We should use each resource on its best scoring day and avoid spending everything on Day 1.</p></div>
+        <div class="timeline-row"><div class="timeline-label">Castle Battle</div><p>We should keep RSS and healing speedups available. Winning Prep improves our position, but it does not replace attendance, coordination, or healing discipline.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Resource matrix</p>
+      <h2>Where should each resource go?</h2>
+      <p class="lead">The symbols show our recommended priority, not a claim that a resource scores only in one event. We should check the live event scoring screen when rules or rewards change.</p>
+      <div class="callout"><strong>Our proposed rule:</strong> hammers, charms, governor gear, hero shards, and other high-value growth materials should be reserved for KvK Prep or Alliance Brawl whenever possible. Alliance Mobilization should use lower-opportunity-cost activities.</div>
+      <div class="matrix-shell" style="margin-top:14px">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th><span class="matrix-event-name">KvK Prep</span><span class="matrix-event-type">Kingdom</span></th>
+              <th><span class="matrix-event-name">Alliance Brawl</span><span class="matrix-event-type">Alliance</span></th>
+              <th><span class="matrix-event-name">Hall of Governors</span><span class="matrix-event-type">Personal</span></th>
+              <th><span class="matrix-event-name">Alliance Mobilization</span><span class="matrix-event-type">Alliance</span></th>
+              <th><span class="matrix-event-name">Outside Events</span><span class="matrix-event-type">Normal growth</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Hero XP</td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Hero shards</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+            <tr><td>Building speedups / Truegold</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Troop training speedups</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Research speedups / Truegold Dust</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Hero Roulette</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Gems</td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Gathering</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Intel missions</td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Pet advancement marks</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+            <tr><td>Governor charms</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+            <tr><td>Governor gear</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+            <tr><td>Power-up missions<br><span style="font-size:.76rem;color:var(--muted);font-weight:500">Raise power</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Widgets / forgehammers / Mithril</td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+            <tr><td>Terrors / beasts</td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td></tr>
+            <tr><td>Top-up / paid packs</td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status okay" aria-label="Okay use">OK</span><span class="matrix-status-label">Okay</span></td><td><span class="matrix-status best" aria-label="Best use">✓</span><span class="matrix-status-label">Best</span></td><td><span class="matrix-status no" aria-label="Do not prioritize">⊘</span><span class="matrix-status-label">Avoid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="matrix-legend" aria-label="Table legend">
+        <span class="matrix-legend-item"><span class="matrix-status best">✓</span> Best event to use the resource</span>
+        <span class="matrix-legend-item"><span class="matrix-status okay">OK</span> Usable, but not optimal</span>
+        <span class="matrix-legend-item"><span class="matrix-status no">⊘</span> We should avoid using it there</span>
+      </div>
+      <div class="matrix-notes">
+        <article class="matrix-note"><h3>Flexible resources</h3><p>Hero XP and Intel missions are useful across the calendar. Intel missions are always okay to complete, but they are best used during the qualifying event period when they score more efficiently.</p></article>
+        <article class="matrix-note"><h3>Power-up missions</h3><p>These Mobilization missions ask us to raise power. We can satisfy them through useful upgrades such as buildings, research, troop promotion, heroes, gear, charms, or pets.</p></article>
+        <article class="matrix-note"><h3>Outside Events</h3><p>Normal account growth still matters. We should spend outside events when the upgrade is necessary for our account, not simply because a leaderboard is visible.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Three rules to remember</p>
+      <ul class="rules">
+        <li><span class="check">✓</span><span><strong>Minimum rewards everywhere.</strong> We should complete Mobilization, Brawl, and personal-event milestones when they use activity we already planned to do.</span></li>
+        <li><span class="check">✓</span><span><strong>One serious push per cycle.</strong> For most players, that push should be KvK Prep. We might choose HoG or Strongest Governor when its reward is realistically achievable.</span></li>
+        <li><span class="check">✓</span><span><strong>Coordinate before spending.</strong> A short kingdom message and a shared calendar can prevent dozens of players from wasting the same scarce resource on different days.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <p class="kicker">Why the server should care</p>
+      <details open><summary>What does winning KvK Prep actually change?</summary><p>It gives the winning kingdom the better strategic position for the Castle Battle and the associated Kingdom Bonus. That does not guarantee victory. Battle attendance, garrisons, turret control, rallies, and healing still matter. Losing Prep gives away an advantage before the fighting begins.</p></details>
+      <details><summary>Does this mean we should ignore every other event?</summary><p>No. Alliance Mobilization is mostly free value from routine activity. Alliance Brawl can be pushed when it overlaps with other events. Personal events should still provide growth and milestones. The point is to stop treating every leaderboard as equally important.</p></details>
+      <details><summary>What if I want to push Hall of Governors?</summary><p>That is a valid personal choice when you can realistically reach the desired reward. We should pick the cycle in advance, tell the alliance, and avoid assuming that the entire kingdom should sacrifice its KvK reserve for one leaderboard.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>This is a coordination guide, not a command. Adapt the calendar to our server’s actual event rotation, account age, and opponent strength.</p>
+    <p>Reference: <a href="https://kingshotmastery.com/guides/kingshot-kvk-prep-guide">KvK Prep guide</a> · <a href="https://www.kingshot.wiki/events/alliance-mobilization">Alliance Mobilization</a> · <a href="https://www.kingshotapp.com/events/hall-of-governors">Hall of Governors</a></p>
+  </footer>
+</body>
+</html>
