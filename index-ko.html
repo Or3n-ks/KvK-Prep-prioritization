@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102638">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <title>함께 승리하기: Kingshot 이벤트 우선순위</title>
+  <style>
+    :root { --ink:#e8f2ef; --muted:#a6b9b9; --paper:#0b1418; --card:#122228; --navy:#071116; --teal:#41b8ae; --gold:#e7ae54; --line:#294047; --shadow:0 18px 50px rgba(16,38,56,.10); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; word-break:keep-all; }
+    a { color:var(--teal); }
+    .wrap { width:min(100% - 32px,980px); margin:0 auto; }
+    .hero { color:#fff; background:radial-gradient(circle at 90% 0%,#164c50 0,transparent 35%),var(--navy); padding:56px 0 44px; }
+    .eyebrow,.kicker { margin:0 0 12px; color:#8dd5d0; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:720px; margin-bottom:18px; font-size:clamp(2.2rem,10vw,5rem); line-height:1.08; letter-spacing:-.06em; }
+    .hero-copy { max-width:680px; color:#d4e4e2; font-size:1.08rem; }
+    .hero-rule { display:inline-flex; flex-wrap:wrap; gap:8px; margin-top:22px; color:#fff; font-weight:800; }
+    .hero-rule span { padding:8px 12px; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(255,255,255,.08); }
+    .language-switch { margin:18px 0 0; font-size:.9rem; }
+    main { padding:28px 0 64px; }
+    section { margin:0 0 34px; }
+    h2 { margin-bottom:10px; font-size:clamp(1.55rem,5vw,2.4rem); line-height:1.2; letter-spacing:-.04em; }
+    h3 { margin-bottom:6px; font-size:1.05rem; }
+    .lead { max-width:720px; color:var(--muted); font-size:1.03rem; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .rank-stack { display:grid; gap:10px; }
+    .rank-row { display:grid; grid-template-columns:52px 1fr auto; gap:14px; align-items:center; padding:17px 18px; border:1px solid var(--line); border-radius:16px; background:var(--card); }
+    .rank-row.top { border-color:#3d9e99; background:linear-gradient(100deg,#163b3d,var(--card)); }
+    .rank-number { color:var(--gold); font-size:1.35rem; font-weight:900; text-align:center; }
+    .rank-title { margin:0; font-size:1rem; }
+    .rank-description { margin:3px 0 0; color:var(--muted); font-size:.9rem; }
+    .rank-tag { color:var(--teal); font-size:.72rem; font-weight:850; letter-spacing:.05em; text-align:right; }
+    .card { padding:20px; border:1px solid var(--line); border-radius:18px; background:var(--card); box-shadow:var(--shadow); }
+    .number { display:grid; width:34px; height:34px; place-items:center; margin-bottom:18px; border-radius:50%; color:#fff; background:var(--teal); font-weight:800; }
+    .card p, td { color:var(--muted); }
+    .callout { padding:22px; border-left:5px solid var(--gold); border-radius:0 16px 16px 0; background:#2b2417; }
+    .callout strong { color:#f2c875; }
+    .timeline { display:grid; gap:10px; }
+    .timeline-row { display:grid; grid-template-columns:120px 1fr; gap:16px; padding:15px 0; border-bottom:1px solid var(--line); }
+    .timeline-row:last-child { border-bottom:0; }
+    .timeline-label { color:var(--teal); font-weight:800; }
+    .timeline-row p { margin-bottom:0; }
+    .rules { display:grid; gap:10px; padding:0; list-style:none; }
+    .rules li { display:flex; gap:11px; align-items:flex-start; padding:15px 16px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+    .check { flex:0 0 auto; color:var(--teal); font-weight:900; }
+    .matrix-shell { overflow-x:auto; border:1px solid var(--line); border-radius:18px; background:var(--card); box-shadow:var(--shadow); }
+    .matrix-table { width:100%; min-width:840px; border-collapse:separate; border-spacing:0; }
+    .matrix-table th,.matrix-table td { padding:13px 10px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; }
+    .matrix-table th { color:#d7ebe5; background:#18363a; font-size:.73rem; letter-spacing:.04em; text-transform:uppercase; }
+    .matrix-table th:first-child,.matrix-table td:first-child { position:sticky; left:0; z-index:1; text-align:left; }
+    .matrix-table th:first-child { z-index:2; background:#18363a; }
+    .matrix-table td:first-child { min-width:190px; color:var(--ink); background:var(--card); font-weight:750; }
+    .matrix-table th:last-child,.matrix-table td:last-child { border-right:0; }
+    .matrix-table tbody tr:last-child td { border-bottom:0; }
+    .matrix-event-name { display:block; color:#fff; font-size:.82rem; }
+    .matrix-event-type { display:block; margin-top:2px; color:var(--teal); font-size:.66rem; font-weight:700; letter-spacing:.02em; }
+    .matrix-status { display:inline-grid; width:31px; height:31px; place-items:center; border-radius:9px; font-size:1.05rem; font-weight:900; }
+    .matrix-status.best { color:#b7f0cf; background:#173c32; }
+    .matrix-status.okay { color:#b9dce7; background:#173340; }
+    .matrix-status.no { color:#f3b2ae; background:#402023; }
+    .matrix-status-label { display:block; margin-top:4px; color:var(--muted); font-size:.61rem; }
+    .matrix-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:15px; color:var(--muted); font-size:.88rem; }
+    .matrix-legend-item { display:inline-flex; gap:7px; align-items:center; }
+    .matrix-legend .matrix-status { width:25px; height:25px; font-size:.9rem; }
+    .matrix-notes { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+    .matrix-note { padding:18px; border:1px solid var(--line); border-radius:15px; background:var(--card); }
+    .matrix-note h3 { margin-bottom:6px; font-size:1rem; }
+    .matrix-note p { margin-bottom:0; color:var(--muted); font-size:.92rem; }
+    details { border-bottom:1px solid var(--line); }
+    summary { cursor:pointer; padding:17px 0; font-weight:800; }
+    details p { margin:0 0 17px; color:var(--muted); }
+    footer { padding:24px 0 40px; color:var(--muted); font-size:.88rem; }
+    @media (max-width:700px) { .hero { padding:42px 0 34px; } .wrap { width:min(100% - 24px,980px); } .grid { grid-template-columns:1fr; } .card { box-shadow:none; } .timeline-row { grid-template-columns:1fr; gap:2px; } .matrix-notes { grid-template-columns:1fr; } .matrix-shell { margin-right:-12px; border-radius:14px 0 0 14px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">우리 서버를 위한 제안</p>
+      <h1>지는 건 즐겁지 않았습니다.<br>이제 바꿔 봅시다.</h1>
+      <p class="hero-copy">우리는 KvK Prep에서 두 번 연속 패배했고, 이어서 Castle Battle에서도 패배했습니다. 누구에게도 즐거운 경험은 아니었습니다. 분명한 문제는 우리 서버가 KvK Prep을 왕국 전체의 우선순위로 여기지 않았다는 것입니다.</p>
+      <div class="hero-rule" aria-label="이벤트 우선순위"><span>1. 왕국</span><span>2. 연맹</span><span>3. 개인</span></div>
+      <p class="language-switch"><a href="index.html" lang="en">View in English</a></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <p class="kicker">핵심 아이디어</p>
+      <h2>모든 이벤트에 같은 희생을 할 필요는 없습니다.</h2>
+      <p class="lead">누군가를 탓하려는 것이 아닙니다. Kingshot에는 동시에 모두 이길 수 없을 만큼 많은 이벤트가 있고, 모든 이벤트가 같은 한정 자원을 요구합니다. 우리의 지출이 의미 있는 결과로 이어지도록 공동의 우선순위가 필요합니다.</p>
+      <div class="callout"><strong>KvK Prep은 왕국의 챔피언십입니다.</strong> 모든 곳에서 최소 보상은 챙기되, 왕국 전체에 이익을 주는 이 이벤트에 우리의 핵심 자원을 모아야 합니다.</div>
+    </section>
+
+    <section>
+      <p class="kicker">나에게 어떤 이득이 있나요?</p>
+      <h2>여러분의 노력이 여러분에게 돌아옵니다.</h2>
+      <p class="lead">다른 사람의 순위를 위해 자신의 계정을 희생하자는 뜻이 아닙니다. 더 강한 왕국은 모든 활동적인 플레이어에게 더 나은 경험과 기회를 만듭니다. 여러분의 노력이 더 큰 효과를 내도록 하자는 제안입니다.</p>
+      <div class="grid">
+        <article class="card"><div class="number">+</div><h3>더 유리한 출발</h3><p>KvK Prep에서 승리하면 Castle Battle에서 더 좋은 위치와 Kingdom Bonus를 얻습니다. 본 전투를 이미 불리한 상태로 시작하지 않게 됩니다.</p></article>
+        <article class="card"><div class="number">↑</div><h3>계정 자원의 가치 상승</h3><p>여러분이 모은 영웅 조각, 가속 아이템, 성장 재료가 개인 순위만이 아니라 서버 전체에 도움이 되는 결과로 이어집니다.</p></article>
+        <article class="card"><div class="number">✓</div><h3>더 즐거운 전투</h3><p>준비가 잘되면 우리가 원하는 방식으로 싸울 가능성이 높아집니다. 협력이 좋아질수록 좌절과 불필요한 치료 자원 낭비가 줄어듭니다.</p></article>
+        <article class="card"><div class="number">★</div><h3>여러분의 기여가 중요합니다</h3><p>도움을 주기 위해 과금러일 필요는 없습니다. 합리적인 개인 목표를 달성하고 알맞은 이벤트에 지출하는 것만으로도 모두가 함께하면 큰 차이가 됩니다.</p></article>
+        <article class="card"><div class="number">↗</div><h3>더 안정적인 성장</h3><p>함께 승리하면 앞으로의 이벤트, 보상, 왕국의 기회를 지킬 수 있습니다. 매번 뒤처진 상태로 싸우지 않고 계정을 계속 성장시킬 수 있습니다.</p></article>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>개인에게 돌아오는 이득은 간단합니다.</strong> 자원의 효과가 커지고, 왕국은 더 강한 상태로 전투에 들어가며, Castle Battle은 질 것이 뻔한 일이 아니라 기대할 수 있는 전투가 됩니다.</div>
+    </section>
+
+    <section>
+      <p class="kicker">우선순위 단계</p>
+      <div class="grid">
+        <article class="card"><div class="number">1</div><h3>왕국 우선</h3><p><strong>KvK Prep</strong>이 공동의 최우선순위입니다. 가장 가치가 높은 아이템을 모아 점수에 가장 효과적인 시점에 사용해야 합니다.</p></article>
+        <article class="card"><div class="number">2</div><h3>연맹 다음</h3><p><strong>Alliance Brawl</strong>은 두 번째로 중요한 지출 이벤트입니다. <strong>Mobilization</strong>은 기회비용이 낮은 활동으로 완료해야 합니다.</p></article>
+        <article class="card"><div class="number">3</div><h3>개인은 세 번째</h3><p><strong>Hall of Governors와 Strongest Governor</strong>는 목표 보상을 현실적으로 얻을 수 있을 때 집중할 가치가 있습니다.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">이벤트 우선순위</p>
+      <h2>위에서부터 순서대로 지출해야 합니다.</h2>
+      <div class="rank-stack" aria-label="이벤트 우선순위 순위">
+        <div class="rank-row top"><div class="rank-number">01</div><div><h3 class="rank-title">KvK Prep</h3><p class="rank-description">왕국 전체의 이점, Kingdom Bonus, 더 나은 Castle Battle 위치를 얻을 수 있습니다.</p></div><div class="rank-tag">왕국</div></div>
+        <div class="rank-row"><div class="rank-number">02</div><div><h3 class="rank-title">Alliance Brawl</h3><p class="rank-description">연맹 보상과 공동 성장을 우선해야 합니다. 가능하다면 희귀 성장 자원을 사용할 수 있는 또 다른 이벤트입니다.</p></div><div class="rank-tag">연맹</div></div>
+        <div class="rank-row"><div class="rank-number">03</div><div><h3 class="rank-title">Alliance Mobilization</h3><p class="rank-description">보석, Terrors, beasts, 채집, 전투력 상승 활동, 과금 미션으로 무료에 가까운 가치를 챙겨야 합니다.</p></div><div class="rank-tag">연맹</div></div>
+        <div class="rank-row"><div class="rank-number">04</div><div><h3 class="rank-title">Hall of Governors / Strongest Governor</h3><p class="rank-description">특정 보상이나 순위가 현실적으로 가능할 때 한 사이클을 선택해 집중할 수 있습니다.</p></div><div class="rank-tag">개인</div></div>
+        <div class="rank-row"><div class="rank-number">05</div><div><h3 class="rank-title">소규모 개인 이벤트</h3><p class="rank-description">이미 계획한 성장에 도움이 되는 자원으로 마일스톤 보상을 챙기되, 무리해서 경쟁하지 않아야 합니다.</p></div><div class="rank-tag">개인</div></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>공동 지출 제안:</strong> 가능하면 망치, 참, Governor Gear, 영웅 조각은 KvK Prep 또는 Alliance Brawl을 위해 보관해야 합니다. Mobilization은 보석, Terrors, beasts, 채집, 전투력 상승 활동, 과금 미션으로 진행해야 합니다.</div>
+    </section>
+
+    <section>
+      <p class="kicker">저축을 시작할 시점</p>
+      <h2>일찍 아끼고, 가까워지면 확실히 보관합시다.</h2>
+      <div class="timeline">
+        <div class="timeline-row"><div class="timeline-label">KvK 이후</div><p>전투 회복 자원은 사용하고 평소처럼 참여할 수 있습니다. 다만 KvK에서 효율적으로 점수를 얻는 희귀 아이템을 무심코 사용하지 않아야 합니다.</p></div>
+        <div class="timeline-row"><div class="timeline-label">10~14일 전</div><p>본격적으로 저축을 시작하고 영웅 조각, 룰렛 보석, 조련 마크, Truegold, Widgets, Forguhammers, Mithril, 주요 가속 아이템을 지켜야 합니다.</p></div>
+        <div class="timeline-row"><div class="timeline-label">Prep 주간</div><p>각 자원을 가장 높은 점수를 주는 시점에 사용하고 첫날에 모두 사용하지 않아야 합니다.</p></div>
+        <div class="timeline-row"><div class="timeline-label">Castle Battle</div><p>RSS와 치료 가속을 남겨야 합니다. Prep 승리는 유리한 위치를 만들어 주지만, 참전, 협력, 치료 관리까지 대신해 주지는 않습니다.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">자원 매트릭스</p>
+      <h2>각 자원은 어디에 사용해야 하나요?</h2>
+      <p class="lead">기호는 추천 우선순위를 보여 주며, 해당 자원이 특정 이벤트에서만 점수를 얻는다는 뜻은 아닙니다. 규칙이나 보상이 바뀌면 실제 게임의 이벤트 점수 화면을 확인해야 합니다.</p>
+      <div class="callout"><strong>우리의 제안:</strong> 망치, 참, Governor Gear, 영웅 조각과 같은 고가치 성장 재료는 가능하면 KvK Prep 또는 Alliance Brawl을 위해 보관해야 합니다. Alliance Mobilization은 기회비용이 낮은 활동으로 진행해야 합니다.</div>
+      <div class="matrix-shell" style="margin-top:14px">
+        <table class="matrix-table">
+          <thead><tr><th>자원</th><th><span class="matrix-event-name">KvK Prep</span><span class="matrix-event-type">왕국</span></th><th><span class="matrix-event-name">Alliance Brawl</span><span class="matrix-event-type">연맹</span></th><th><span class="matrix-event-name">Hall of Governors</span><span class="matrix-event-type">개인</span></th><th><span class="matrix-event-name">Alliance Mobilization</span><span class="matrix-event-type">연맹</span></th><th><span class="matrix-event-name">이벤트 외</span><span class="matrix-event-type">일반 성장</span></th></tr></thead>
+          <tbody>
+            <tr><td>영웅 XP</td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>영웅 조각</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+            <tr><td>건설 가속 / Truegold</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>병력 훈련 가속</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>연구 가속 / Truegold Dust</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>영웅 룰렛</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>보석</td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>채집</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>Intel 미션</td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>Pet advancement marks</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+            <tr><td>Governor charms</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+            <tr><td>Governor Gear</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+            <tr><td>전투력 상승 미션<br><span style="font-size:.76rem;color:var(--muted);font-weight:500">Raise power</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>Widgets / forgehammers / Mithril</td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+            <tr><td>Terrors / beasts</td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td></tr>
+            <tr><td>과금 / 유료 패키지</td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status okay" aria-label="사용 가능">OK</span><span class="matrix-status-label">가능</span></td><td><span class="matrix-status best" aria-label="최적 사용">✓</span><span class="matrix-status-label">최적</span></td><td><span class="matrix-status no" aria-label="우선하지 않음">⊘</span><span class="matrix-status-label">피하기</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="matrix-legend" aria-label="표 범례"><span class="matrix-legend-item"><span class="matrix-status best">✓</span> 자원을 사용하기 가장 좋은 이벤트</span><span class="matrix-legend-item"><span class="matrix-status okay">OK</span> 사용할 수 있지만 최적은 아님</span><span class="matrix-legend-item"><span class="matrix-status no">⊘</span> 해당 이벤트에서는 사용을 피해야 함</span></div>
+      <div class="matrix-notes">
+        <article class="matrix-note"><h3>유연한 자원</h3><p>영웅 XP와 Intel 미션은 일정 전체에서 활용할 수 있습니다. Intel 미션은 언제 완료해도 괜찮지만, 점수가 더 효율적인 예선 이벤트 기간에 사용하는 것이 가장 좋습니다.</p></article>
+        <article class="matrix-note"><h3>전투력 상승 미션</h3><p>이 Mobilization 미션은 전투력을 올리는 것을 요구합니다. 건물, 연구, 병력 승급, 영웅, 장비, 참, 펫처럼 실제로 필요한 성장으로 달성할 수 있습니다.</p></article>
+        <article class="matrix-note"><h3>이벤트 외</h3><p>평소 계정 성장도 중요합니다. 순위표가 보인다는 이유만으로 지출하지 말고, 계정에 필요한 업그레이드일 때 사용해야 합니다.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">기억할 세 가지 규칙</p>
+      <ul class="rules">
+        <li><span class="check">✓</span><span><strong>어디서든 최소 보상은 챙기기.</strong> 이미 계획한 활동으로 Mobilization, Brawl, 개인 이벤트의 마일스톤을 완료해야 합니다.</span></li>
+        <li><span class="check">✓</span><span><strong>한 사이클에 한 번만 진지하게 집중하기.</strong> 대부분의 플레이어에게 그 대상은 KvK Prep이어야 합니다. 보상이 현실적으로 가능할 때 HoG나 Strongest Governor를 선택할 수 있습니다.</span></li>
+        <li><span class="check">✓</span><span><strong>사용 전에 조율하기.</strong> 짧은 왕국 공지와 공동 일정표만으로도 많은 플레이어가 같은 희귀 자원을 서로 다른 이벤트에 낭비하는 일을 막을 수 있습니다.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <p class="kicker">왕국 전체가 신경 써야 하는 이유</p>
+      <details open><summary>KvK Prep 승리는 실제로 무엇을 바꾸나요?</summary><p>승리한 왕국은 Castle Battle에서 더 좋은 전략적 위치와 관련 Kingdom Bonus를 얻습니다. 이것이 승리를 보장하지는 않습니다. 참전, 주둔, 포탑 통제, 집결, 치료 관리도 여전히 중요합니다. Prep에서 지면 전투가 시작되기 전에 이미 이점을 내주는 것입니다.</p></details>
+      <details><summary>그렇다면 다른 이벤트는 모두 무시해야 하나요?</summary><p>아닙니다. Alliance Mobilization은 평소 활동으로 대부분 무료에 가깝게 가치를 얻을 수 있습니다. 다른 이벤트와 겹칠 때 Alliance Brawl을 밀 수 있고, 개인 이벤트도 성장과 마일스톤을 제공합니다. 핵심은 모든 순위표를 똑같이 중요한 것으로 취급하지 않는 것입니다.</p></details>
+      <details><summary>Hall of Governors에 집중하고 싶다면요?</summary><p>원하는 보상을 현실적으로 얻을 수 있다면 정당한 개인 선택입니다. 미리 사이클을 정하고 연맹에 알리되, 왕국 전체가 한 순위표를 위해 KvK 자원을 희생해야 한다고 가정하지 않아야 합니다.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>이 문서는 명령이 아니라 협력 가이드입니다. 우리 서버의 실제 이벤트 순환, 계정 연령, 상대 왕국의 전력에 맞춰 조정해야 합니다.</p>
+    <p>참고: <a href="https://kingshotmastery.com/guides/kingshot-kvk-prep-guide">KvK Prep 가이드</a> · <a href="https://www.kingshot.wiki/events/alliance-mobilization">Alliance Mobilization</a> · <a href="https://www.kingshotapp.com/events/hall-of-governors">Hall of Governors</a></p>
+  </footer>
+</body>
+</html>
